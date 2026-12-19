@@ -1,0 +1,1053 @@
+---
+import type { ProductFlyer } from '../data/flyers';
+
+interface Props {
+  flyers: ProductFlyer[];
+  autoplayMs?: number;
+}
+
+const { flyers, autoplayMs = 6500 } = Astro.props;
+---
+
+<section
+  id="hero-flyers"
+  class="bespoke-hero"
+  aria-roledescription="carrusel"
+  aria-label="Carrusel de flyers de productos naturales"
+  data-hero-carousel
+  data-autoplay-ms={autoplayMs}
+>
+  <div class="bespoke-stage" tabindex="0" data-hero-stage>
+    {
+      flyers.map((flyer, index) => (
+        <article
+          class:list={[
+            'flyer',
+            `flyer--${flyer.theme}`,
+            { 'is-active': index === 0 },
+          ]}
+          data-flyer-slide
+          data-theme={flyer.theme}
+          data-index={index}
+          aria-hidden={index === 0 ? 'false' : 'true'}
+        >
+          {/* Fotografía panorámica a sangre completa */}
+          <div class="flyer__backdrop">
+            <img
+              src={flyer.image}
+              alt={flyer.alt}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="flyer__img"
+            />
+            <div class="flyer__veil" aria-hidden="true" />
+          </div>
+
+          {/* Silueta botánica sutil en línea fina */}
+          <svg
+            class="flyer__botanical-art"
+            viewBox="0 0 320 420"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M40 410C75 300 135 205 260 55"
+              stroke="currentColor"
+              stroke-width="1"
+              opacity="0.22"
+            />
+            <path
+              d="M126 245C78 228 54 185 68 135C116 146 144 190 126 245Z"
+              stroke="currentColor"
+              stroke-width="1"
+              opacity="0.18"
+            />
+            <path
+              d="M175 170C224 166 264 134 276 86C228 84 186 118 175 170Z"
+              stroke="currentColor"
+              stroke-width="1"
+              opacity="0.18"
+            />
+            <path
+              d="M92 315C142 314 185 288 205 244C155 238 110 268 92 315Z"
+              stroke="currentColor"
+              stroke-width="1"
+              opacity="0.14"
+            />
+          </svg>
+
+          {/* Etiqueta vertical estilo impreso de flyer */}
+          <div class="flyer__margin-code" aria-hidden="true">
+            <span>{flyer.editionCode}</span>
+          </div>
+
+          {/* Composición tipográfica editorial */}
+          <div class="flyer__grid">
+            <div class="flyer__editorial">
+              <p class="flyer__kicker">
+                <span class="flyer__kicker-line" aria-hidden="true" />
+                {flyer.kicker}
+              </p>
+
+              <h1 class="flyer__title">
+                <span class="flyer__title-main">{flyer.titleLine1}</span>
+                <em class="flyer__title-accent">{flyer.titleAccent}</em>
+              </h1>
+
+              <p class="flyer__desc">{flyer.description}</p>
+
+              {/* Tabla editorial de especificaciones con líneas finas (sin cápsulas genéricas) */}
+              <dl class="flyer__specs">
+                {flyer.specs.map((spec) => (
+                  <div class="flyer__spec">
+                    <dt>{spec.label}</dt>
+                    <dd>{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              {/* Precio + botón arquitectónico */}
+              <div class="flyer__footer">
+                <div class="flyer__price-block">
+                  <span class="flyer__price-label">Precio especial</span>
+                  <div class="flyer__price-row">
+                    <span class="flyer__price">{flyer.price}</span>
+                    {flyer.originalPrice && (
+                      <span class="flyer__old-price">{flyer.originalPrice}</span>
+                    )}
+                  </div>
+                </div>
+
+                <button type="button" class="flyer__cta" data-flyer-cta>
+                  <span class="flyer__cta-text">{flyer.ctaText}</span>
+                  <span class="flyer__cta-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Sello circular botánico artesanal */}
+            <div class="flyer__stamp" aria-hidden="true">
+              <svg viewBox="0 0 120 120" class="flyer__stamp-svg">
+                <defs>
+                  <path
+                    id={`stamp-circle-${index}`}
+                    d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+                  />
+                </defs>
+                <text class="flyer__stamp-text">
+                  <textPath href={`#stamp-circle-${index}`} startOffset="0%">
+                    {flyer.stampText}
+                  </textPath>
+                </text>
+              </svg>
+              <span class="flyer__stamp-center">HGW</span>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+
+    {/* Barra editorial inferior integrada a sangre (sin tarjetas ni cajas) */}
+    <div class="hero-dock" data-hero-dock>
+      <div class="hero-dock__left">
+        <span class="hero-dock__counter" data-hero-counter>01 / 0{flyers.length}</span>
+
+        <div class="hero-dock__nav" role="tablist" aria-label="Seleccionar flyer">
+          {
+            flyers.map((flyer, index) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['dock-item', { 'is-active': index === 0 }]}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                data-hero-tab={index}
+              >
+                <span class="dock-item__label">{flyer.shortLabel}</span>
+                <span class="dock-item__rail" aria-hidden="true">
+                  <span class="dock-item__bar" />
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="hero-dock__right">
+        <button
+          type="button"
+          class="dock-text-btn"
+          data-hero-pause
+          aria-pressed="false"
+        >
+          Pausar
+        </button>
+
+        <span class="dock-sep" aria-hidden="true" />
+
+        <div class="dock-arrows">
+          <button
+            type="button"
+            class="dock-arrow"
+            data-hero-prev
+            aria-label="Flyer anterior"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="dock-arrow"
+            data-hero-next
+            aria-label="Siguiente flyer"
+          >
+            →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bespoke-hero {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 640px;
+    max-height: 980px;
+    overflow: hidden;
+  }
+
+  .bespoke-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    outline: none;
+  }
+
+  /* Diapositiva de flyer a pantalla completa */
+  .flyer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+    transition:
+      opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 650ms;
+  }
+
+  .flyer.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+    transition:
+      opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  .flyer__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .flyer__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    transform: scale(1.04);
+    transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flyer.is-active .flyer__img {
+    transform: scale(1);
+  }
+
+  .flyer__veil {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Temas estrictamente Verde y Blanco por flyer */
+  .flyer--light {
+    --f-fg: #133522;
+    --f-muted: #3c5f4b;
+    --f-accent: #1f5c3a;
+    --f-line: rgba(19, 53, 34, 0.18);
+    --f-cta-bg: #1f5c3a;
+    --f-cta-fg: #ffffff;
+    --f-cta-hover: #133522;
+  }
+
+  .flyer--light .flyer__veil {
+    background: linear-gradient(
+      98deg,
+      rgba(246, 250, 247, 0.98) 0%,
+      rgba(246, 250, 247, 0.92) 38%,
+      rgba(246, 250, 247, 0.38) 62%,
+      rgba(246, 250, 247, 0) 100%
+    );
+  }
+
+  .flyer--forest {
+    --f-fg: #ffffff;
+    --f-muted: rgba(235, 244, 238, 0.84);
+    --f-accent: #b8e3c5;
+    --f-line: rgba(255, 255, 255, 0.24);
+    --f-cta-bg: #ffffff;
+    --f-cta-fg: #133522;
+    --f-cta-hover: #e6f3ea;
+  }
+
+  .flyer--forest .flyer__veil {
+    background: linear-gradient(
+      98deg,
+      rgba(16, 52, 31, 0.97) 0%,
+      rgba(21, 66, 40, 0.9) 40%,
+      rgba(21, 66, 40, 0.34) 64%,
+      rgba(21, 66, 40, 0.04) 100%
+    );
+  }
+
+  .flyer--sage {
+    --f-fg: #133522;
+    --f-muted: #345742;
+    --f-accent: #1f5c3a;
+    --f-line: rgba(19, 53, 34, 0.2);
+    --f-cta-bg: #1f5c3a;
+    --f-cta-fg: #ffffff;
+    --f-cta-hover: #133522;
+  }
+
+  .flyer--sage .flyer__veil {
+    background: linear-gradient(
+      98deg,
+      rgba(232, 244, 236, 0.97) 0%,
+      rgba(232, 244, 236, 0.9) 39%,
+      rgba(232, 244, 236, 0.34) 63%,
+      rgba(232, 244, 236, 0) 100%
+    );
+  }
+
+  .flyer--pure {
+    --f-fg: #133522;
+    --f-muted: #456752;
+    --f-accent: #1f5c3a;
+    --f-line: rgba(19, 53, 34, 0.16);
+    --f-cta-bg: #1f5c3a;
+    --f-cta-fg: #ffffff;
+    --f-cta-hover: #133522;
+  }
+
+  .flyer--pure .flyer__veil {
+    background: linear-gradient(
+      98deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(255, 255, 255, 0.92) 40%,
+      rgba(255, 255, 255, 0.36) 64%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  /* Ilustración botánica minimalista de fondo */
+  .flyer__botanical-art {
+    position: absolute;
+    left: -1.5rem;
+    bottom: 2.5rem;
+    width: clamp(200px, 24vw, 320px);
+    height: auto;
+    color: var(--f-accent);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Código vertical en el margen izquierdo (estilo flyer editorial impreso) */
+  .flyer__margin-code {
+    position: absolute;
+    left: clamp(1rem, 2vw, 2rem);
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    z-index: 3;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: var(--f-muted);
+    white-space: nowrap;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  /* Contenedor editorial */
+  .flyer__grid {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 5.5rem clamp(2.5rem, 6vw, 6.5rem) 5.5rem clamp(4.5rem, 8.5vw, 8.5rem);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    color: var(--f-fg);
+  }
+
+  .flyer__editorial {
+    max-width: 34rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  }
+
+  .flyer.is-active .flyer__editorial {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .flyer__kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--f-accent);
+  }
+
+  .flyer__kicker-line {
+    width: 2.25rem;
+    height: 1px;
+    background-color: var(--f-accent);
+  }
+
+  .flyer__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.45rem, 5.2vw, 4.35rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--f-fg);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .flyer__title-accent {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--f-accent);
+  }
+
+  .flyer__desc {
+    font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+    line-height: 1.65;
+    color: var(--f-muted);
+    max-width: 29rem;
+  }
+
+  /* Tabla fina de especificaciones */
+  .flyer__specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--f-line);
+    border-bottom: 1px solid var(--f-line);
+    margin-top: 0.25rem;
+  }
+
+  .flyer__spec {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .flyer__spec dt {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--f-muted);
+    opacity: 0.85;
+  }
+
+  .flyer__spec dd {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--f-fg);
+  }
+
+  /* Precio + CTA arquitectónico */
+  .flyer__footer {
+    margin-top: 0.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .flyer__price-block {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .flyer__price-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--f-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .flyer__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .flyer__price {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--f-fg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .flyer__old-price {
+    font-size: 0.95rem;
+    text-decoration: line-through;
+    color: var(--f-muted);
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .flyer__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.95rem 1.85rem;
+    border: 1px solid var(--f-cta-bg);
+    border-radius: 2px;
+    background-color: var(--f-cta-bg);
+    color: var(--f-cta-fg);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition:
+      background-color 260ms ease,
+      border-color 260ms ease,
+      transform 260ms ease;
+  }
+
+  .flyer__cta:hover {
+    background-color: var(--f-cta-hover);
+    border-color: var(--f-cta-hover);
+  }
+
+  .flyer__cta-arrow {
+    display: inline-block;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flyer__cta:hover .flyer__cta-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Sello circular botánico */
+  .flyer__stamp {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--f-fg);
+    opacity: 0.85;
+    margin-bottom: 0.75rem;
+  }
+
+  .flyer__stamp-svg {
+    width: 100%;
+    height: 100%;
+    animation: stamp-spin 28s linear infinite;
+  }
+
+  .flyer__stamp-text {
+    font-size: 8.6px;
+    font-weight: 600;
+    letter-spacing: 2.3px;
+    fill: currentColor;
+    text-transform: uppercase;
+  }
+
+  .flyer__stamp-center {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--f-accent);
+  }
+
+  @keyframes stamp-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Barra inferior editorial integrada */
+  .hero-dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    --dock-fg: #133522;
+    --dock-muted: #456752;
+    --dock-line: rgba(19, 53, 34, 0.16);
+    --dock-accent: #1f5c3a;
+    --dock-bg: rgba(246, 250, 247, 0.78);
+    background-color: var(--dock-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--dock-line);
+    padding: 0.9rem clamp(1.25rem, 4.5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    transition:
+      color 420ms ease,
+      background-color 420ms ease,
+      border-color 420ms ease;
+  }
+
+  .hero-dock[data-dock-theme='forest'] {
+    --dock-fg: #ffffff;
+    --dock-muted: rgba(235, 244, 238, 0.72);
+    --dock-line: rgba(255, 255, 255, 0.2);
+    --dock-accent: #ffffff;
+    --dock-bg: rgba(16, 52, 31, 0.62);
+  }
+
+  .hero-dock__left {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-dock__counter {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dock-fg);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .hero-dock__nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dock-item {
+    background: none;
+    border: none;
+    padding: 0.25rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+    text-align: left;
+    color: var(--dock-muted);
+    transition: color 240ms ease;
+  }
+
+  .dock-item:hover,
+  .dock-item.is-active {
+    color: var(--dock-fg);
+  }
+
+  .dock-item__label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dock-item__rail {
+    display: block;
+    width: 100%;
+    min-width: 4.5rem;
+    height: 1.5px;
+    background-color: var(--dock-line);
+    overflow: hidden;
+  }
+
+  .dock-item__bar {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background-color: var(--dock-accent);
+  }
+
+  .dock-item.is-active .dock-item__bar {
+    width: 100%;
+    transition: width var(--autoplay-duration, 6500ms) linear;
+  }
+
+  [data-hero-carousel].is-paused .dock-item.is-active .dock-item__bar {
+    transition: none;
+  }
+
+  .hero-dock__right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .dock-text-btn {
+    background: none;
+    border: none;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dock-muted);
+    transition: color 240ms ease;
+  }
+
+  .dock-text-btn:hover {
+    color: var(--dock-fg);
+  }
+
+  .dock-sep {
+    width: 1px;
+    height: 1rem;
+    background-color: var(--dock-line);
+  }
+
+  .dock-arrows {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .dock-arrow {
+    background: none;
+    border: 1px solid var(--dock-line);
+    border-radius: 2px;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dock-fg);
+    font-size: 0.95rem;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .dock-arrow:hover {
+    background-color: var(--dock-accent);
+    border-color: var(--dock-accent);
+    color: #ffffff;
+  }
+
+  .hero-dock[data-dock-theme='forest'] .dock-arrow:hover {
+    color: #133522;
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .flyer__margin-code,
+    .flyer__stamp,
+    .flyer__botanical-art {
+      display: none;
+    }
+
+    .flyer__grid {
+      padding: 5.5rem 2rem 6.5rem;
+    }
+
+    .dock-item__label {
+      display: none;
+    }
+
+    .dock-item__rail {
+      min-width: 2.25rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .bespoke-hero {
+      height: auto;
+      min-height: 100svh;
+      max-height: none;
+    }
+
+    .flyer {
+      align-items: flex-end;
+    }
+
+    .flyer__img {
+      object-position: center 20%;
+    }
+
+    .flyer--light .flyer__veil {
+      background: linear-gradient(
+        0deg,
+        rgba(246, 250, 247, 0.98) 0%,
+        rgba(246, 250, 247, 0.92) 55%,
+        rgba(246, 250, 247, 0.2) 100%
+      );
+    }
+
+    .flyer--forest .flyer__veil {
+      background: linear-gradient(
+        0deg,
+        rgba(16, 52, 31, 0.98) 0%,
+        rgba(21, 66, 40, 0.92) 56%,
+        rgba(21, 66, 40, 0.22) 100%
+      );
+    }
+
+    .flyer--sage .flyer__veil {
+      background: linear-gradient(
+        0deg,
+        rgba(232, 244, 236, 0.98) 0%,
+        rgba(232, 244, 236, 0.92) 55%,
+        rgba(232, 244, 236, 0.2) 100%
+      );
+    }
+
+    .flyer--pure .flyer__veil {
+      background: linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(255, 255, 255, 0.92) 55%,
+        rgba(255, 255, 255, 0.2) 100%
+      );
+    }
+
+    .flyer__grid {
+      padding: 5.5rem 1.25rem 5.25rem;
+    }
+
+    .flyer__specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dock-text-btn,
+    .dock-sep {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flyer,
+    .flyer__img,
+    .flyer__editorial,
+    .dock-item__bar {
+      transition: none;
+    }
+
+    .flyer__stamp-svg {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const initBespokeHero = () => {
+    const roots = document.querySelectorAll<HTMLElement>('[data-hero-carousel]');
+    const navbar = document.querySelector<HTMLElement>('[data-site-navbar]');
+
+    roots.forEach((root) => {
+      const stage = root.querySelector<HTMLElement>('[data-hero-stage]');
+      const dock = root.querySelector<HTMLElement>('[data-hero-dock]');
+      const counter = root.querySelector<HTMLElement>('[data-hero-counter]');
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-flyer-slide]'));
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-tab]'));
+      const prevBtn = root.querySelector<HTMLButtonElement>('[data-hero-prev]');
+      const nextBtn = root.querySelector<HTMLButtonElement>('[data-hero-next]');
+      const pauseBtn = root.querySelector<HTMLButtonElement>('[data-hero-pause]');
+
+      if (slides.length === 0) return;
+
+      const autoplayMs = Number(root.dataset.autoplayMs || 6500);
+      root.style.setProperty('--autoplay-duration', `${autoplayMs}ms`);
+
+      let currentIndex = 0;
+      let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let timer: number | null = null;
+      let touchStartX = 0;
+
+      const pad = (n: number) => String(n).padStart(2, '0');
+
+      const setSlide = (nextIndex: number) => {
+        const total = slides.length;
+        const targetIndex = ((nextIndex % total) + total) % total;
+        currentIndex = targetIndex;
+
+        slides.forEach((slide, i) => {
+          const active = i === targetIndex;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+        });
+
+        tabs.forEach((tab, i) => {
+          const active = i === targetIndex;
+          tab.classList.remove('is-active');
+          tab.setAttribute('aria-selected', String(active));
+          if (active) {
+            void tab.offsetWidth;
+            tab.classList.add('is-active');
+          }
+        });
+
+        const activeTheme = slides[targetIndex]?.dataset.theme || 'light';
+        navbar?.setAttribute('data-nav-theme', activeTheme);
+        dock?.setAttribute('data-dock-theme', activeTheme);
+
+        if (counter) {
+          counter.textContent = `${pad(targetIndex + 1)} / ${pad(total)}`;
+        }
+      };
+
+      const stopTimer = () => {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+        root.classList.add('is-paused');
+      };
+
+      const startTimer = () => {
+        stopTimer();
+        if (userPaused) return;
+        root.classList.remove('is-paused');
+        timer = window.setInterval(() => {
+          setSlide(currentIndex + 1);
+        }, autoplayMs);
+      };
+
+      const syncPauseButton = () => {
+        if (!pauseBtn) return;
+        pauseBtn.setAttribute('aria-pressed', String(userPaused));
+        pauseBtn.textContent = userPaused ? 'Reanudar' : 'Pausar';
+      };
+
+      prevBtn?.addEventListener('click', () => {
+        setSlide(currentIndex - 1);
+        startTimer();
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        setSlide(currentIndex + 1);
+        startTimer();
+      });
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => {
+          setSlide(i);
+          startTimer();
+        });
+      });
+
+      pauseBtn?.addEventListener('click', () => {
+        userPaused = !userPaused;
+        syncPauseButton();
+        if (userPaused) {
+          stopTimer();
+        } else {
+          setSlide(currentIndex);
+          startTimer();
+        }
+      });
+
+      stage?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setSlide(currentIndex + 1);
+          startTimer();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setSlide(currentIndex - 1);
+          startTimer();
+        }
+      });
+
+      stage?.addEventListener(
+        'touchstart',
+        (e) => {
+          touchStartX = e.changedTouches[0]?.clientX ?? 0;
+        },
+        { passive: true }
+      );
+
+      stage?.addEventListener(
+        'touchend',
+        (e) => {
+          const endX = e.changedTouches[0]?.clientX ?? 0;
+          const delta = touchStartX - endX;
+          if (Math.abs(delta) > 45) {
+            setSlide(delta > 0 ? currentIndex + 1 : currentIndex - 1);
+            startTimer();
+          }
+        },
+        { passive: true }
+      );
+
+      root.addEventListener('mouseenter', stopTimer);
+      root.addEventListener('mouseleave', () => {
+        if (!userPaused) startTimer();
+      });
+
+      root.querySelectorAll<HTMLButtonElement>('[data-flyer-cta]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const label = btn.querySelector<HTMLElement>('.flyer__cta-text');
+          if (!label || btn.dataset.busy === 'true') return;
+          const original = label.textContent ?? '';
+          btn.dataset.busy = 'true';
+          label.textContent = 'Seleccionado';
+          window.setTimeout(() => {
+            label.textContent = original;
+            btn.dataset.busy = 'false';
+          }, 1500);
+        });
+      });
+
+      syncPauseButton();
+      setSlide(0);
+      startTimer();
+    });
+  };
+
+  initBespokeHero();
+</script>

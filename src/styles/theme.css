@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Design System — Paleta Verde y Blanco (Productos Naturales)
+   Preparado para escalar a toda la landing page (Hero, Beneficios, Footer, etc.)
+   ========================================================================== */
+
+:root {
+  /* Blancos y superficies */
+  --color-white: #ffffff;
+  --color-bg-canvas: #f6faf7;        /* Blanco botánico muy suave */
+  --color-bg-surface: #ffffff;       /* Tarjetas y controles elevados */
+  --color-bg-tint: #ebf4ee;          /* Verde salvia clarísimo para fondos de imagen y badges */
+  --color-bg-tint-strong: #dceddf;   /* Hover sutil y acentos suaves */
+
+  /* Verdes de marca */
+  --color-green-primary: #1f5c3a;    /* Verde bosque principal (CTAs, títulos clave) */
+  --color-green-hover: #17472c;      /* Verde bosque profundo (hover) */
+  --color-green-accent: #4a9b68;     /* Verde hoja fresco (indicadores, iconos, acentos) */
+  --color-green-soft: #8bc49e;       /* Verde menta suave (detalles decorativos) */
+
+  /* Textos (tonos verde pino en lugar de gris frío para armonía verde/blanco) */
+  --color-text-primary: #133522;
+  --color-text-secondary: #4a6b57;
+  --color-text-muted: #6e8c79;
+  --color-text-on-green: #ffffff;
+
+  /* Bordes y sombras */
+  --color-border: #d5e6da;
+  --color-border-strong: #b4d4be;
+  --shadow-sm: 0 2px 10px rgba(19, 53, 34, 0.05);
+  --shadow-md: 0 12px 32px rgba(19, 53, 34, 0.08);
+  --shadow-lg: 0 20px 48px rgba(19, 53, 34, 0.12);
+
+  /* Tipografía */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Radios y espaciado */
+  --radius-sm: 0.625rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 9999px;
+
+  --container-max: 1240px;
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset moderno */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-bg-canvas);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(74, 155, 104, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(31, 92, 58, 0.07) 0%, transparent 44%);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green-accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

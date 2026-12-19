@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroFlyerCarousel from '../components/HeroFlyerCarousel.astro';
+import { productFlyers } from '../data/flyers';
+---
+
+<BaseLayout
+  title="HGW Natural — Productos Naturales"
+  description="Landing page de productos naturales con navbar editorial y carrusel hero de flyers a pantalla completa."
+>
+  <Navbar brandName="HGW" brandSubtitle="NATURAL" />
+
+  <main>
+    <HeroFlyerCarousel flyers={productFlyers} />
+    {/* Futuras secciones de la landing page se añadirán debajo del hero */}
+  </main>
+</BaseLayout>

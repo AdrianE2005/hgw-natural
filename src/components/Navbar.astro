@@ -1,0 +1,128 @@
+---
+interface Props {
+  brandName?: string;
+  brandSubtitle?: string;
+}
+
+const {
+  brandName = 'HGW',
+  brandSubtitle = 'NATURAL',
+} = Astro.props;
+---
+
+<header class="editorial-nav" data-site-navbar>
+  <div class="editorial-nav__inner">
+    <a href="/" class="brand-lockup" aria-label={`${brandName} ${brandSubtitle} - Inicio`}>
+      <svg
+        class="brand-lockup__leaf"
+        width="22"
+        height="22"
+        viewBox="0 0 28 28"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M23.5 4.5C13.5 4.8 6.5 10.6 5 22.5C16.8 22.2 23.2 15.2 23.5 4.5Z"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M5 22.5C10.2 17.1 15.4 12.6 21 8.5"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span class="brand-lockup__wordmark">
+        <span class="brand-lockup__main">{brandName}</span>
+        <span class="brand-lockup__divider" aria-hidden="true">/</span>
+        <span class="brand-lockup__sub">{brandSubtitle}</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .editorial-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    --nav-fg: #133522;
+    --nav-muted: #3c5f4b;
+    --nav-line: rgba(19, 53, 34, 0.14);
+    --nav-accent: #1f5c3a;
+    --nav-bg: rgba(246, 250, 247, 0.72);
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--nav-line);
+    transition:
+      color 420ms ease,
+      background-color 420ms ease,
+      border-color 420ms ease;
+  }
+
+  /* Se adapta automáticamente cuando el flyer activo es verde bosque oscuro */
+  .editorial-nav[data-nav-theme='forest'] {
+    --nav-fg: #ffffff;
+    --nav-muted: rgba(235, 244, 238, 0.78);
+    --nav-line: rgba(255, 255, 255, 0.18);
+    --nav-accent: #ffffff;
+    --nav-bg: rgba(17, 56, 34, 0.56);
+  }
+
+  .editorial-nav__inner {
+    width: 100%;
+    padding: 1.15rem clamp(1.25rem, 4.5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--nav-fg);
+  }
+
+  .brand-lockup__leaf {
+    color: var(--nav-accent);
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand-lockup:hover .brand-lockup__leaf {
+    transform: rotate(-8deg);
+  }
+
+  .brand-lockup__wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .brand-lockup__main {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .brand-lockup__divider {
+    opacity: 0.35;
+    font-weight: 300;
+  }
+
+  .brand-lockup__sub {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--nav-muted);
+  }
+</style>
