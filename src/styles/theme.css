@@ -1,46 +1,46 @@
 /* ==========================================================================
-   Design System — Paleta Verde y Blanco (Productos Naturales)
-   Preparado para escalar a toda la landing page (Hero, Beneficios, Footer, etc.)
+   Design System — HGW Natura Store (Verde Bosque, Lima Botánica y Blanco)
    ========================================================================== */
 
 :root {
   /* Blancos y superficies */
   --color-white: #ffffff;
-  --color-bg-canvas: #f6faf7;        /* Blanco botánico muy suave */
-  --color-bg-surface: #ffffff;       /* Tarjetas y controles elevados */
-  --color-bg-tint: #ebf4ee;          /* Verde salvia clarísimo para fondos de imagen y badges */
-  --color-bg-tint-strong: #dceddf;   /* Hover sutil y acentos suaves */
+  --color-bg-canvas: #ffffff;          /* Fondo blanco limpio estilo tienda retail */
+  --color-bg-surface: #f7faf8;         /* Superficie botánica muy sutil */
+  --color-bg-tint: #edf5ef;            /* Verde salvia clarísimo */
+  --color-bg-tint-strong: #d9ebde;     /* Hover sutil y acentos suaves */
 
-  /* Verdes de marca */
-  --color-green-primary: #1f5c3a;    /* Verde bosque principal (CTAs, títulos clave) */
-  --color-green-hover: #17472c;      /* Verde bosque profundo (hover) */
-  --color-green-accent: #4a9b68;     /* Verde hoja fresco (indicadores, iconos, acentos) */
-  --color-green-soft: #8bc49e;       /* Verde menta suave (detalles decorativos) */
+  /* Verdes extraídos del logo HGW Natura Store */
+  --color-green-primary: #0a5223;      /* Verde bosque principal del logo */
+  --color-green-hover: #073d1a;        /* Verde bosque profundo (hover) */
+  --color-green-accent: #1a7a3a;       /* Verde esmeralda vivo (precios y badges) */
+  --color-green-lime: #8cc63f;         /* Verde lima de la nervadura de la hoja */
+  --color-green-soft: #9ed0a9;         /* Verde menta suave (detalles decorativos) */
 
-  /* Textos (tonos verde pino en lugar de gris frío para armonía verde/blanco) */
-  --color-text-primary: #133522;
-  --color-text-secondary: #4a6b57;
-  --color-text-muted: #6e8c79;
+  /* Textos */
+  --color-text-primary: #14281d;
+  --color-text-secondary: #41584b;
+  --color-text-muted: #6c8075;
   --color-text-on-green: #ffffff;
 
   /* Bordes y sombras */
-  --color-border: #d5e6da;
-  --color-border-strong: #b4d4be;
-  --shadow-sm: 0 2px 10px rgba(19, 53, 34, 0.05);
-  --shadow-md: 0 12px 32px rgba(19, 53, 34, 0.08);
-  --shadow-lg: 0 20px 48px rgba(19, 53, 34, 0.12);
+  --color-border: #e3ece6;
+  --color-border-strong: #c4d8cb;
+  --shadow-sm: 0 2px 10px rgba(10, 82, 35, 0.06);
+  --shadow-md: 0 12px 30px rgba(10, 82, 35, 0.1);
+  --shadow-lg: 0 20px 48px rgba(10, 82, 35, 0.16);
 
   /* Tipografía */
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   /* Radios y espaciado */
-  --radius-sm: 0.625rem;
-  --radius-md: 1.125rem;
-  --radius-lg: 1.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
   --radius-pill: 9999px;
 
-  --container-max: 1240px;
+  --container-max: 1380px;
   --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -65,9 +65,6 @@ html {
 body {
   min-height: 100dvh;
   background-color: var(--color-bg-canvas);
-  background-image:
-    radial-gradient(circle at 12% 14%, rgba(74, 155, 104, 0.08) 0%, transparent 42%),
-    radial-gradient(circle at 88% 82%, rgba(31, 92, 58, 0.07) 0%, transparent 44%);
   line-height: 1.5;
   overflow-x: hidden;
 }

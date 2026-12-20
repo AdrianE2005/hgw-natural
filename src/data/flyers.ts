@@ -1,21 +1,25 @@
 export type FlyerTheme = 'light' | 'forest' | 'sage' | 'pure';
 
+export interface FeaturedFlyerItem {
+  name: string;
+  spec: string;
+  price: string;
+  normalPrice?: string;
+}
+
 export interface ProductFlyer {
   id: string;
-  editionCode: string;
+  productId?: string;
   shortLabel: string;
-  kicker: string;
-  titleLine1: string;
-  titleAccent: string;
-  description: string;
-  specs: {
-    label: string;
-    value: string;
-  }[];
-  stampText: string;
-  price: string;
-  originalPrice?: string;
+  fullArtwork?: boolean;
+  campaignLine1: string;
+  campaignLine2: string;
+  ribbonHighlight: string;
+  ribbonRest: string;
+  promoSubtitle: string;
   ctaText: string;
+  ctaHref: string;
+  featuredItems: FeaturedFlyerItem[];
   theme: FlyerTheme;
   image: string;
   alt: string;
@@ -23,90 +27,136 @@ export interface ProductFlyer {
 
 export const productFlyers: ProductFlyer[] = [
   {
+    id: 'flyer-jabon-turmalina',
+    productId: 'jabon-turmalina',
+    shortLabel: 'Jabón de Turmalina',
+    fullArtwork: true,
+    campaignLine1: 'Jabón de',
+    campaignLine2: 'Turmalina',
+    ribbonHighlight: 'destacado HGW',
+    ribbonRest: 'revitaliza tu piel',
+    promoSubtitle: 'Limpieza profunda mineral con beneficios para tu piel y descanso.',
+    ctaText: 'ver producto',
+    ctaHref: '#catalogo-productos',
+    featuredItems: [],
+    theme: 'light',
+    image: '/images/flyers/flyer-jabon-turmalina.jpg',
+    alt: 'Flyer promocional de Jabón de Turmalina Skin Revitalizing Soap con sus 11 beneficios principales',
+  },
+  {
     id: 'flyer-matcha',
-    editionCode: 'FLYER 01 · INFUSIONES',
+    productId: 'te-verde-matcha',
     shortLabel: 'Matcha Orgánico',
-    kicker: 'Cosecha de primavera · -15% lanzamiento',
-    titleLine1: 'Té Verde',
-    titleAccent: 'Matcha Orgánico',
-    description:
-      'Hojas jóvenes molidas lentamente en piedra. Energía serena, clorofila viva y antioxidantes puros sin azúcares añadidos.',
-    specs: [
-      { label: 'Pureza', value: '100% Orgánico' },
-      { label: 'Grado', value: 'Ceremonial' },
-      { label: 'Contenido', value: '100 g hermético' },
+    campaignLine1: 'Energía',
+    campaignLine2: 'Natural',
+    ribbonHighlight: 'te fascina',
+    ribbonRest: 'sentirte bien',
+    promoSubtitle: '¡sorprende y regala bienestar cada mañana!',
+    ctaText: 'ver producto',
+    ctaHref: '#catalogo-productos',
+    featuredItems: [
+      {
+        name: 'Té Verde Matcha Orgánico',
+        spec: '100 g · grado ceremonial molido en piedra',
+        price: '$24.90',
+        normalPrice: '$29.50',
+      },
+      {
+        name: 'Pack Ritual Matcha + Batidor',
+        spec: '100 g orgánico + chasen de bambú',
+        price: '$36.90',
+        normalPrice: '$44.00',
+      },
     ],
-    stampText: '100% ORGÁNICO · COSECHA PURA · ',
-    price: '$24.90',
-    originalPrice: '$29.50',
-    ctaText: 'Solicitar ahora',
     theme: 'light',
     image: '/images/flyers/flyer-matcha.jpg',
-    alt: 'Flyer editorial de Té Verde Matcha Orgánico',
+    alt: 'Té Verde Matcha Orgánico de HGW Natura Store con hojas frescas',
   },
   {
     id: 'flyer-eucalipto',
-    editionCode: 'FLYER 02 · AROMATERAPIA',
+    productId: 'aceite-eucalipto',
     shortLabel: 'Eucalipto Puro',
-    kicker: 'Destilación lenta al vapor · Sin diluir',
-    titleLine1: 'Aceite Esencial',
-    titleAccent: 'de Eucalipto',
-    description:
-      'Esencia silvestre embotellada en vidrio esmeralda para despejar la respiración y devolver calma botánica a tus espacios.',
-    specs: [
-      { label: 'Extracción', value: 'Vapor puro' },
-      { label: 'Origen', value: 'Hojas silvestres' },
-      { label: 'Envase', value: 'Gotero 30 ml' },
+    campaignLine1: 'Aroma',
+    campaignLine2: 'Botánico',
+    ribbonHighlight: 'esencia pura',
+    ribbonRest: 'en tu hogar',
+    promoSubtitle: '¡despeja tu mente con destilación 100% pura!',
+    ctaText: 'ver aromaterapia',
+    ctaHref: '#catalogo-productos',
+    featuredItems: [
+      {
+        name: 'Aceite Esencial Eucalipto',
+        spec: '30 ml · gotero vidrio esmeralda',
+        price: '$18.50',
+        normalPrice: '$22.90',
+      },
+      {
+        name: 'Dúo Respira & Calma',
+        spec: 'Eucalipto 30 ml + Difusor cerámico',
+        price: '$34.90',
+        normalPrice: '$42.00',
+      },
     ],
-    stampText: 'DESTILACIÓN PURA · AROMATERAPIA · ',
-    price: '$18.50',
-    ctaText: 'Explorar esencia',
     theme: 'forest',
     image: '/images/flyers/flyer-eucalipto.jpg',
-    alt: 'Flyer editorial de Aceite Esencial de Eucalipto sobre fondo verde bosque',
+    alt: 'Aceite Esencial de Eucalipto HGW sobre pedestal de mármol',
   },
   {
     id: 'flyer-serum',
-    editionCode: 'FLYER 03 · CUIDADO FACIAL',
+    productId: 'serum-botanico',
     shortLabel: 'Sérum Botánico',
-    kicker: 'Nueva fórmula vegetal · Piel luminosa',
-    titleLine1: 'Sérum Facial',
-    titleAccent: 'Botánico Activo',
-    description:
-      'Concentrado ligero de té verde, romero fresco y ácido hialurónico vegetal que equilibra e hidrata sin saturar la piel.',
-    specs: [
-      { label: 'Fórmula', value: 'Sin parabenos' },
-      { label: 'Ética', value: 'Cruelty-free' },
-      { label: 'Formato', value: '50 ml vidrio' },
+    campaignLine1: 'Piel',
+    campaignLine2: 'Luminosa',
+    ribbonHighlight: 'fórmula verde',
+    ribbonRest: 'sin parabenos',
+    promoSubtitle: '¡hidrata y equilibra tu rostro naturalmente!',
+    ctaText: 'ver cuidado facial',
+    ctaHref: '#catalogo-productos',
+    featuredItems: [
+      {
+        name: 'Sérum Facial Botánico',
+        spec: '50 ml · té verde, romero y hialurónico',
+        price: '$34.00',
+        normalPrice: '$39.00',
+      },
+      {
+        name: 'Crema Nutritiva Caléndula',
+        spec: '75 ml · restauración barrera cutánea',
+        price: '$22.50',
+        normalPrice: '$26.90',
+      },
     ],
-    stampText: 'FÓRMULA BOTÁNICA · SIN PARABENOS · ',
-    price: '$34.00',
-    originalPrice: '$39.00',
-    ctaText: 'Conocer fórmula',
     theme: 'sage',
     image: '/images/flyers/flyer-serum.jpg',
-    alt: 'Flyer editorial de Sérum Facial Botánico con romero y té verde',
+    alt: 'Sérum Facial Botánico con hojas de romero y té verde fresco',
   },
   {
     id: 'flyer-pack',
-    editionCode: 'FLYER 04 · PACK BIENESTAR',
+    productId: 'espirulina-bio',
     shortLabel: 'Pack Espirulina + Aloe',
-    kicker: 'Edición especial · Ahorro del 20%',
-    titleLine1: 'Rutina Verde',
-    titleAccent: 'Espirulina & Aloe',
-    description:
-      'Vitalidad interior y cuidado artesanal de la piel en un solo conjunto: espirulina bio en tabletas y jabones en frío de sábila.',
-    specs: [
-      { label: 'Tipo', value: '100% Vegano' },
-      { label: 'Incluye', value: '180 tabs + 2 jabones' },
-      { label: 'Beneficio', value: 'Envío incluido' },
+    campaignLine1: 'Rutina',
+    campaignLine2: 'Verde',
+    ribbonHighlight: '20% dcto.',
+    ribbonRest: 'edición bienestar',
+    promoSubtitle: '¡vitalidad diaria y cuidado artesanal en pack!',
+    ctaText: 'ver catálogo',
+    ctaHref: '#catalogo-productos',
+    featuredItems: [
+      {
+        name: 'Pack Espirulina + Aloe Vera',
+        spec: '180 tabletas bio + 2 jabones en frío',
+        price: '$35.90',
+        normalPrice: '$44.90',
+      },
+      {
+        name: 'Espirulina Bio 500 mg',
+        spec: '180 tabletas · proteína vegetal pura',
+        price: '$27.00',
+        normalPrice: '$31.50',
+      },
     ],
-    stampText: 'EDICIÓN BIENESTAR · 100% VEGANO · ',
-    price: '$35.90',
-    originalPrice: '$44.90',
-    ctaText: 'Llevar pack verde',
     theme: 'pure',
     image: '/images/flyers/flyer-pack-natural.jpg',
-    alt: 'Flyer editorial de Pack Bienestar Natural con espirulina y jabones de aloe vera',
+    alt: 'Pack Bienestar Natural con espirulina bio y jabones artesanales de aloe vera',
   },
 ];

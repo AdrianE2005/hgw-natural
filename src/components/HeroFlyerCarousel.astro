@@ -7,225 +7,271 @@ interface Props {
 }
 
 const { flyers, autoplayMs = 6500 } = Astro.props;
+const firstIsArtwork = Boolean(flyers[0]?.fullArtwork);
 ---
 
 <section
   id="hero-flyers"
-  class="bespoke-hero"
+  class="pasarela-section"
   aria-roledescription="carrusel"
-  aria-label="Carrusel de flyers de productos naturales"
+  aria-label="Pasarela destacada de HGW Natura Store"
   data-hero-carousel
   data-autoplay-ms={autoplayMs}
 >
-  <div class="bespoke-stage" tabindex="0" data-hero-stage>
-    {
-      flyers.map((flyer, index) => (
-        <article
-          class:list={[
-            'flyer',
-            `flyer--${flyer.theme}`,
-            { 'is-active': index === 0 },
-          ]}
-          data-flyer-slide
-          data-theme={flyer.theme}
-          data-index={index}
-          aria-hidden={index === 0 ? 'false' : 'true'}
-        >
-          {/* Fotografía panorámica a sangre completa */}
-          <div class="flyer__backdrop">
-            <img
-              src={flyer.image}
-              alt={flyer.alt}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-              class="flyer__img"
-            />
-            <div class="flyer__veil" aria-hidden="true" />
-          </div>
+  <div class="pasarela-shell">
+    <div class="pasarela-viewport" tabindex="0" data-hero-stage>
+      {/* Franja vertical decorativa estilo banner retail (verde bosque, lima y crema) */}
+      <div class="pasarela-ribbon-edge" aria-hidden="true"></div>
 
-          {/* Silueta botánica sutil en línea fina */}
-          <svg
-            class="flyer__botanical-art"
-            viewBox="0 0 320 420"
-            fill="none"
-            aria-hidden="true"
+      {/* Diapositivas */}
+      {
+        flyers.map((flyer, index) => (
+          <article
+            class:list={[
+              'pasarela-slide',
+              `pasarela-slide--${flyer.theme}`,
+              { 'pasarela-slide--artwork': flyer.fullArtwork },
+              { 'is-active': index === 0 },
+            ]}
+            data-flyer-slide
+            data-index={index}
+            data-artwork={flyer.fullArtwork ? 'true' : 'false'}
+            aria-hidden={index === 0 ? 'false' : 'true'}
           >
-            <path
-              d="M40 410C75 300 135 205 260 55"
-              stroke="currentColor"
-              stroke-width="1"
-              opacity="0.22"
-            />
-            <path
-              d="M126 245C78 228 54 185 68 135C116 146 144 190 126 245Z"
-              stroke="currentColor"
-              stroke-width="1"
-              opacity="0.18"
-            />
-            <path
-              d="M175 170C224 166 264 134 276 86C228 84 186 118 175 170Z"
-              stroke="currentColor"
-              stroke-width="1"
-              opacity="0.18"
-            />
-            <path
-              d="M92 315C142 314 185 288 205 244C155 238 110 268 92 315Z"
-              stroke="currentColor"
-              stroke-width="1"
-              opacity="0.14"
-            />
-          </svg>
-
-          {/* Etiqueta vertical estilo impreso de flyer */}
-          <div class="flyer__margin-code" aria-hidden="true">
-            <span>{flyer.editionCode}</span>
-          </div>
-
-          {/* Composición tipográfica editorial */}
-          <div class="flyer__grid">
-            <div class="flyer__editorial">
-              <p class="flyer__kicker">
-                <span class="flyer__kicker-line" aria-hidden="true" />
-                {flyer.kicker}
-              </p>
-
-              <h1 class="flyer__title">
-                <span class="flyer__title-main">{flyer.titleLine1}</span>
-                <em class="flyer__title-accent">{flyer.titleAccent}</em>
-              </h1>
-
-              <p class="flyer__desc">{flyer.description}</p>
-
-              {/* Tabla editorial de especificaciones con líneas finas (sin cápsulas genéricas) */}
-              <dl class="flyer__specs">
-                {flyer.specs.map((spec) => (
-                  <div class="flyer__spec">
-                    <dt>{spec.label}</dt>
-                    <dd>{spec.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              {/* Precio + botón arquitectónico */}
-              <div class="flyer__footer">
-                <div class="flyer__price-block">
-                  <span class="flyer__price-label">Precio especial</span>
-                  <div class="flyer__price-row">
-                    <span class="flyer__price">{flyer.price}</span>
-                    {flyer.originalPrice && (
-                      <span class="flyer__old-price">{flyer.originalPrice}</span>
-                    )}
-                  </div>
+            {flyer.fullArtwork ? (
+              <div class="artwork-slide">
+                <img
+                  src={flyer.image}
+                  alt=""
+                  aria-hidden="true"
+                  class="artwork-slide__ambient"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                <img
+                  src={flyer.image}
+                  alt={flyer.alt}
+                  class="artwork-slide__img"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                {flyer.productId && (
+                  <button
+                    type="button"
+                    class="artwork-slide__cta"
+                    data-open-product={flyer.productId}
+                  >
+                    <span>Ver información y pedir</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              <>
+                <div class="pasarela-slide__media">
+                  <img
+                    src={flyer.image}
+                    alt={flyer.alt}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    class="pasarela-slide__img"
+                  />
+                  <div class="pasarela-slide__veil" aria-hidden="true" />
                 </div>
 
-                <button type="button" class="flyer__cta" data-flyer-cta>
-                  <span class="flyer__cta-text">{flyer.ctaText}</span>
-                  <span class="flyer__cta-arrow" aria-hidden="true">→</span>
-                </button>
-              </div>
-            </div>
+                <div class="pasarela-slide__content">
+                  {/* Columna izquierda: campaña editorial */}
+                  <div class="pasarela-campaign">
+                    <h1 class="pasarela-campaign__title">
+                      <span>{flyer.campaignLine1}</span>
+                      <span>{flyer.campaignLine2}</span>
+                    </h1>
 
-            {/* Sello circular botánico artesanal */}
-            <div class="flyer__stamp" aria-hidden="true">
-              <svg viewBox="0 0 120 120" class="flyer__stamp-svg">
-                <defs>
-                  <path
-                    id={`stamp-circle-${index}`}
-                    d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
-                  />
-                </defs>
-                <text class="flyer__stamp-text">
-                  <textPath href={`#stamp-circle-${index}`} startOffset="0%">
-                    {flyer.stampText}
-                  </textPath>
-                </text>
-              </svg>
-              <span class="flyer__stamp-center">HGW</span>
-            </div>
-          </div>
-        </article>
-      ))
-    }
+                    <p class="pasarela-campaign__tagline">
+                      <span class="pasarela-campaign__pill">{flyer.ribbonHighlight}</span>
+                      <span class="pasarela-campaign__rest">{flyer.ribbonRest}</span>
+                    </p>
 
-    {/* Barra editorial inferior integrada a sangre (sin tarjetas ni cajas) */}
-    <div class="hero-dock" data-hero-dock>
-      <div class="hero-dock__left">
-        <span class="hero-dock__counter" data-hero-counter>01 / 0{flyers.length}</span>
+                    <p class="pasarela-campaign__subtitle">{flyer.promoSubtitle}</p>
 
-        <div class="hero-dock__nav" role="tablist" aria-label="Seleccionar flyer">
-          {
-            flyers.map((flyer, index) => (
-              <button
-                type="button"
-                role="tab"
-                class:list={['dock-item', { 'is-active': index === 0 }]}
-                aria-selected={index === 0 ? 'true' : 'false'}
-                data-hero-tab={index}
-              >
-                <span class="dock-item__label">{flyer.shortLabel}</span>
-                <span class="dock-item__rail" aria-hidden="true">
-                  <span class="dock-item__bar" />
-                </span>
-              </button>
-            ))
-          }
-        </div>
-      </div>
+                    {flyer.productId ? (
+                      <button
+                        type="button"
+                        class="pasarela-campaign__link"
+                        data-open-product={flyer.productId}
+                      >
+                        <span class="pasarela-campaign__link-text">{flyer.ctaText}</span>
+                        <span class="pasarela-campaign__star" aria-hidden="true">✦</span>
+                      </button>
+                    ) : (
+                      <a href={flyer.ctaHref} class="pasarela-campaign__link">
+                        <span class="pasarela-campaign__link-text">{flyer.ctaText}</span>
+                        <span class="pasarela-campaign__star" aria-hidden="true">✦</span>
+                      </a>
+                    )}
+                  </div>
 
-      <div class="hero-dock__right">
+                  {/* Columna central-izquierda: destacados con precio promocional */}
+                  <div class="pasarela-offers">
+                    {flyer.featuredItems.map((item) => (
+                      <div class="offer-callout">
+                        <h2 class="offer-callout__name">{item.name}</h2>
+                        <p class="offer-callout__spec">{item.spec}</p>
+                        <p class="offer-callout__price">{item.price}</p>
+                        {item.normalPrice && (
+                          <p class="offer-callout__normal">
+                            precio normal <span>{item.normalPrice}</span>
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </article>
+        ))
+      }
+
+      {/* Flechas laterales pegadas a los bordes del banner */}
+      <button
+        type="button"
+        class="pasarela-arrow pasarela-arrow--prev"
+        data-hero-prev
+        aria-label="Banner anterior"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M15 6L9 12L15 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="pasarela-arrow pasarela-arrow--next"
+        data-hero-next
+        aria-label="Siguiente banner"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M9 6L15 12L9 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    {/* Tarjeta promocional flotante en esquina inferior derecha (oculta en flyers full-artwork) */}
+    <aside
+      class:list={['promo-float', { 'is-artwork-hidden': firstIsArtwork }]}
+      aria-label="Promoción de bienvenida HGW Natura Store"
+      data-promo-popup
+    >
+      <div class="promo-float__bar">
         <button
           type="button"
-          class="dock-text-btn"
-          data-hero-pause
-          aria-pressed="false"
+          class="promo-float__close"
+          data-promo-close
+          aria-label="Cerrar aviso promocional"
         >
-          Pausar
+          ×
         </button>
+        <span class="promo-float__bar-title">HGW Natura Store</span>
+      </div>
 
-        <span class="dock-sep" aria-hidden="true" />
+      <div class="promo-float__body">
+        <div class="promo-float__top">
+          <p class="promo-float__heading">
+            Bienestar<br />Natural
+          </p>
+          <span class="promo-float__brand-badge">HGW Club</span>
+        </div>
 
-        <div class="dock-arrows">
-          <button
-            type="button"
-            class="dock-arrow"
-            data-hero-prev
-            aria-label="Flyer anterior"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            class="dock-arrow"
-            data-hero-next
-            aria-label="Siguiente flyer"
-          >
-            →
-          </button>
+        <p class="promo-float__copy">
+          Únete a nuestra comunidad natural y recibe un regalo especial
+        </p>
+
+        <div class="promo-float__coupon">
+          <strong class="promo-float__discount">15% dcto.</strong>
+          <span class="promo-float__conditions">
+            En tu primera compra sobre $30 en hgw natura store
+          </span>
         </div>
       </div>
+    </aside>
+
+    {/* Indicadores (dots + píldora activa) debajo de la pasarela */}
+    <div class="pasarela-dots" role="tablist" aria-label="Seleccionar banner">
+      {
+        flyers.map((flyer, index) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['pasarela-dot', { 'is-active': index === 0 }]}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-label={`Ver banner ${index + 1}: ${flyer.shortLabel}`}
+            data-hero-tab={index}
+          />
+        ))
+      }
     </div>
   </div>
 </section>
 
 <style>
-  .bespoke-hero {
-    position: relative;
+  .pasarela-section {
     width: 100%;
-    height: 100svh;
-    min-height: 640px;
-    max-height: 980px;
-    overflow: hidden;
+    background-color: #ffffff;
+    padding: 1rem clamp(0.75rem, 2.5vw, 2rem) 1.5rem;
   }
 
-  .bespoke-stage {
+  .pasarela-shell {
+    position: relative;
+    max-width: var(--container-max);
+    margin: 0 auto;
+  }
+
+  .pasarela-viewport {
     position: relative;
     width: 100%;
-    height: 100%;
+    height: clamp(430px, 55vh, 520px);
+    overflow: hidden;
+    background-color: #f6f9f7;
     outline: none;
   }
 
-  /* Diapositiva de flyer a pantalla completa */
-  .flyer {
+  /* Franja vertical segmentada en el borde izquierdo (inspirada en el banner de referencia) */
+  .pasarela-ribbon-edge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    z-index: 12;
+    background: repeating-linear-gradient(
+      to bottom,
+      #8cc63f 0px,
+      #8cc63f 48px,
+      #f2f6ef 48px,
+      #f2f6ef 96px,
+      #0a5223 96px,
+      #0a5223 144px,
+      #f2f6ef 144px,
+      #f2f6ef 192px
+    );
+    pointer-events: none;
+  }
+
+  /* Diapositivas */
+  .pasarela-slide {
     position: absolute;
     inset: 0;
     display: flex;
@@ -234,681 +280,673 @@ const { flyers, autoplayMs = 6500 } = Astro.props;
     visibility: hidden;
     z-index: 1;
     transition:
-      opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s linear 650ms;
+      opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 580ms;
   }
 
-  .flyer.is-active {
+  .pasarela-slide.is-active {
     opacity: 1;
     visibility: visible;
     z-index: 2;
     transition:
-      opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0s linear 0s;
   }
 
-  .flyer__backdrop {
+  /* Diapositiva de arte completo (ej. flyer Jabón de Turmalina) */
+  .artwork-slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #dff3ff;
+  }
+
+  .artwork-slide__ambient {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(22px) saturate(1.15);
+    transform: scale(1.12);
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .artwork-slide__img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .artwork-slide__cta {
+    position: absolute;
+    left: 2.85rem;
+    bottom: 1.25rem;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background-color: rgba(10, 82, 35, 0.92);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 24px rgba(10, 40, 20, 0.28);
+    backdrop-filter: blur(6px);
+    transition:
+      background-color var(--transition-base),
+      transform var(--transition-base);
+  }
+
+  .artwork-slide__cta:hover {
+    background-color: #073d1a;
+    transform: translateY(-2px);
+  }
+
+  .pasarela-slide__media {
     position: absolute;
     inset: 0;
     z-index: 0;
     overflow: hidden;
   }
 
-  .flyer__img {
+  .pasarela-slide__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: right center;
-    transform: scale(1.04);
-    transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(1.03);
+    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .flyer.is-active .flyer__img {
+  .pasarela-slide.is-active .pasarela-slide__img {
     transform: scale(1);
   }
 
-  .flyer__veil {
+  .pasarela-slide__veil {
     position: absolute;
     inset: 0;
   }
 
-  /* Temas estrictamente Verde y Blanco por flyer */
-  .flyer--light {
-    --f-fg: #133522;
-    --f-muted: #3c5f4b;
-    --f-accent: #1f5c3a;
-    --f-line: rgba(19, 53, 34, 0.18);
-    --f-cta-bg: #1f5c3a;
-    --f-cta-fg: #ffffff;
-    --f-cta-hover: #133522;
+  /* Temas cromáticos por diapositiva (100% paleta HGW Verde y Blanco) */
+  .pasarela-slide--light {
+    --s-title: #0a5223;
+    --s-fg: #1d2d23;
+    --s-muted: #506458;
+    --s-pill-bg: #157a37;
+    --s-pill-fg: #ffffff;
+    --s-price: #0f7634;
+    --s-link: #0a5223;
   }
 
-  .flyer--light .flyer__veil {
+  .pasarela-slide--light .pasarela-slide__veil {
     background: linear-gradient(
-      98deg,
-      rgba(246, 250, 247, 0.98) 0%,
-      rgba(246, 250, 247, 0.92) 38%,
-      rgba(246, 250, 247, 0.38) 62%,
-      rgba(246, 250, 247, 0) 100%
+      90deg,
+      rgba(249, 251, 249, 0.98) 0%,
+      rgba(249, 251, 249, 0.94) 38%,
+      rgba(249, 251, 249, 0.55) 54%,
+      rgba(249, 251, 249, 0) 70%
     );
   }
 
-  .flyer--forest {
-    --f-fg: #ffffff;
-    --f-muted: rgba(235, 244, 238, 0.84);
-    --f-accent: #b8e3c5;
-    --f-line: rgba(255, 255, 255, 0.24);
-    --f-cta-bg: #ffffff;
-    --f-cta-fg: #133522;
-    --f-cta-hover: #e6f3ea;
+  .pasarela-slide--forest {
+    --s-title: #ffffff;
+    --s-fg: #f3f9f5;
+    --s-muted: rgba(226, 240, 230, 0.84);
+    --s-pill-bg: #8cc63f;
+    --s-pill-fg: #0b2e16;
+    --s-price: #b5e86e;
+    --s-link: #d8f4b0;
   }
 
-  .flyer--forest .flyer__veil {
+  .pasarela-slide--forest .pasarela-slide__veil {
     background: linear-gradient(
-      98deg,
-      rgba(16, 52, 31, 0.97) 0%,
-      rgba(21, 66, 40, 0.9) 40%,
-      rgba(21, 66, 40, 0.34) 64%,
-      rgba(21, 66, 40, 0.04) 100%
+      90deg,
+      rgba(12, 47, 25, 0.96) 0%,
+      rgba(15, 58, 31, 0.9) 39%,
+      rgba(15, 58, 31, 0.45) 56%,
+      rgba(15, 58, 31, 0) 72%
     );
   }
 
-  .flyer--sage {
-    --f-fg: #133522;
-    --f-muted: #345742;
-    --f-accent: #1f5c3a;
-    --f-line: rgba(19, 53, 34, 0.2);
-    --f-cta-bg: #1f5c3a;
-    --f-cta-fg: #ffffff;
-    --f-cta-hover: #133522;
+  .pasarela-slide--sage {
+    --s-title: #0a5223;
+    --s-fg: #192d21;
+    --s-muted: #456050;
+    --s-pill-bg: #0a5223;
+    --s-pill-fg: #ffffff;
+    --s-price: #117535;
+    --s-link: #0a5223;
   }
 
-  .flyer--sage .flyer__veil {
+  .pasarela-slide--sage .pasarela-slide__veil {
     background: linear-gradient(
-      98deg,
-      rgba(232, 244, 236, 0.97) 0%,
-      rgba(232, 244, 236, 0.9) 39%,
-      rgba(232, 244, 236, 0.34) 63%,
-      rgba(232, 244, 236, 0) 100%
+      90deg,
+      rgba(232, 244, 236, 0.98) 0%,
+      rgba(232, 244, 236, 0.92) 38%,
+      rgba(232, 244, 236, 0.48) 54%,
+      rgba(232, 244, 236, 0) 70%
     );
   }
 
-  .flyer--pure {
-    --f-fg: #133522;
-    --f-muted: #456752;
-    --f-accent: #1f5c3a;
-    --f-line: rgba(19, 53, 34, 0.16);
-    --f-cta-bg: #1f5c3a;
-    --f-cta-fg: #ffffff;
-    --f-cta-hover: #133522;
+  .pasarela-slide--pure {
+    --s-title: #0a5223;
+    --s-fg: #1c2c22;
+    --s-muted: #52685b;
+    --s-pill-bg: #157a37;
+    --s-pill-fg: #ffffff;
+    --s-price: #0f7634;
+    --s-link: #0a5223;
   }
 
-  .flyer--pure .flyer__veil {
+  .pasarela-slide--pure .pasarela-slide__veil {
     background: linear-gradient(
-      98deg,
+      90deg,
       rgba(255, 255, 255, 0.98) 0%,
-      rgba(255, 255, 255, 0.92) 40%,
-      rgba(255, 255, 255, 0.36) 64%,
-      rgba(255, 255, 255, 0) 100%
+      rgba(255, 255, 255, 0.93) 38%,
+      rgba(255, 255, 255, 0.5) 54%,
+      rgba(255, 255, 255, 0) 70%
     );
   }
 
-  /* Ilustración botánica minimalista de fondo */
-  .flyer__botanical-art {
-    position: absolute;
-    left: -1.5rem;
-    bottom: 2.5rem;
-    width: clamp(200px, 24vw, 320px);
-    height: auto;
-    color: var(--f-accent);
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  /* Código vertical en el margen izquierdo (estilo flyer editorial impreso) */
-  .flyer__margin-code {
-    position: absolute;
-    left: clamp(1rem, 2vw, 2rem);
-    top: 50%;
-    transform: translateY(-50%) rotate(180deg);
-    writing-mode: vertical-rl;
-    z-index: 3;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.28em;
-    color: var(--f-muted);
-    white-space: nowrap;
-    opacity: 0.72;
-    pointer-events: none;
-  }
-
-  /* Contenedor editorial */
-  .flyer__grid {
+  /* Composición interna de 2 columnas en la mitad izquierda */
+  .pasarela-slide__content {
     position: relative;
     z-index: 3;
     width: 100%;
-    padding: 5.5rem clamp(2.5rem, 6vw, 6.5rem) 5.5rem clamp(4.5rem, 8.5vw, 8.5rem);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
-    color: var(--f-fg);
+    padding: 2rem clamp(2.75rem, 5vw, 4.75rem);
+    display: grid;
+    grid-template-columns: minmax(210px, 265px) minmax(200px, 255px) 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    color: var(--s-fg);
   }
 
-  .flyer__editorial {
-    max-width: 34rem;
+  .pasarela-campaign {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    align-items: flex-start;
+    gap: 0.95rem;
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(10px);
     transition:
-      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
-      transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
   }
 
-  .flyer.is-active .flyer__editorial {
+  .pasarela-slide.is-active .pasarela-campaign {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .flyer__kicker {
+  .pasarela-campaign__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--s-title);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pasarela-campaign__tagline {
     display: inline-flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.35rem;
     font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--f-accent);
+    letter-spacing: -0.01em;
+    flex-wrap: wrap;
   }
 
-  .flyer__kicker-line {
-    width: 2.25rem;
-    height: 1px;
-    background-color: var(--f-accent);
+  .pasarela-campaign__pill {
+    display: inline-block;
+    background-color: var(--s-pill-bg);
+    color: var(--s-pill-fg);
+    padding: 0.14rem 0.5rem;
+    border-radius: 2px;
+    font-weight: 700;
   }
 
-  .flyer__title {
-    font-family: var(--font-display);
-    font-size: clamp(2.45rem, 5.2vw, 4.35rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    color: var(--f-fg);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .flyer__title-accent {
-    font-style: italic;
-    font-weight: 500;
-    color: var(--f-accent);
-  }
-
-  .flyer__desc {
-    font-size: clamp(0.95rem, 1.2vw, 1.06rem);
-    line-height: 1.65;
-    color: var(--f-muted);
-    max-width: 29rem;
-  }
-
-  /* Tabla fina de especificaciones */
-  .flyer__specs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--f-line);
-    border-bottom: 1px solid var(--f-line);
-    margin-top: 0.25rem;
-  }
-
-  .flyer__spec {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .flyer__spec dt {
-    font-size: 0.68rem;
+  .pasarela-campaign__rest {
+    color: var(--s-fg);
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--f-muted);
-    opacity: 0.85;
   }
 
-  .flyer__spec dd {
+  .pasarela-campaign__subtitle {
+    margin-top: 0.35rem;
+    font-size: clamp(1.02rem, 1.45vw, 1.24rem);
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--s-fg);
+    max-width: 15ch;
+  }
+
+  .pasarela-campaign__link {
+    margin-top: 0.55rem;
+    background: none;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: var(--s-link);
     font-size: 0.88rem;
     font-weight: 600;
-    color: var(--f-fg);
+    padding: 0 0 0.2rem;
+    border-bottom: 1.5px solid currentColor;
+    transition: opacity var(--transition-base), gap var(--transition-base);
   }
 
-  /* Precio + CTA arquitectónico */
-  .flyer__footer {
-    margin-top: 0.35rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .flyer__price-block {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
-  .flyer__price-label {
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--f-muted);
-    margin-bottom: 0.25rem;
-  }
-
-  .flyer__price-row {
-    display: flex;
-    align-items: baseline;
+  .pasarela-campaign__link:hover {
+    opacity: 0.8;
     gap: 0.6rem;
   }
 
-  .flyer__price {
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 600;
-    color: var(--f-fg);
+  .pasarela-campaign__star {
+    font-size: 0.85rem;
+  }
+
+  /* Columna de ofertas / precios destacados */
+  .pasarela-offers {
+    display: flex;
+    flex-direction: column;
+    gap: 1.65rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) 150ms,
+      transform 540ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+  }
+
+  .pasarela-slide.is-active .pasarela-offers {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .offer-callout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .offer-callout__name {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--s-fg);
+    line-height: 1.25;
+  }
+
+  .offer-callout__spec {
+    font-size: 0.74rem;
+    color: var(--s-muted);
+    line-height: 1.3;
+  }
+
+  .offer-callout__price {
+    margin-top: 0.15rem;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--s-price);
     font-variant-numeric: tabular-nums;
   }
 
-  .flyer__old-price {
-    font-size: 0.95rem;
+  .offer-callout__normal {
+    font-size: 0.68rem;
+    color: var(--s-muted);
+  }
+
+  .offer-callout__normal span {
     text-decoration: line-through;
-    color: var(--f-muted);
-    opacity: 0.7;
-    font-variant-numeric: tabular-nums;
   }
 
-  .flyer__cta {
+  /* Flechas laterales estilo retail */
+  .pasarela-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 15;
+    width: 34px;
+    height: 60px;
+    border: none;
+    background-color: rgba(20, 40, 29, 0.42);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
-    padding: 0.95rem 1.85rem;
-    border: 1px solid var(--f-cta-bg);
-    border-radius: 2px;
-    background-color: var(--f-cta-bg);
-    color: var(--f-cta-fg);
-    font-size: 0.84rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    justify-content: center;
+    transition: background-color 220ms ease;
+  }
+
+  .pasarela-arrow:hover {
+    background-color: rgba(10, 82, 35, 0.86);
+  }
+
+  .pasarela-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pasarela-arrow--prev {
+    left: 0;
+  }
+
+  .pasarela-arrow--next {
+    right: 0;
+  }
+
+  /* Tarjeta promocional flotante esquina inferior derecha (cerrable) */
+  .promo-float {
+    position: absolute;
+    right: 2.85rem;
+    bottom: 1.75rem;
+    z-index: 25;
+    width: 252px;
+    box-shadow: 0 14px 36px rgba(10, 40, 20, 0.24);
+    overflow: hidden;
     transition:
-      background-color 260ms ease,
-      border-color 260ms ease,
+      opacity 260ms ease,
       transform 260ms ease;
   }
 
-  .flyer__cta:hover {
-    background-color: var(--f-cta-hover);
-    border-color: var(--f-cta-hover);
+  .promo-float.is-dismissed,
+  .promo-float.is-artwork-hidden {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    pointer-events: none;
   }
 
-  .flyer__cta-arrow {
-    display: inline-block;
-    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .flyer__cta:hover .flyer__cta-arrow {
-    transform: translateX(4px);
-  }
-
-  /* Sello circular botánico */
-  .flyer__stamp {
-    position: relative;
-    width: 112px;
-    height: 112px;
-    flex-shrink: 0;
+  .promo-float__bar {
+    background-color: #262e29;
+    color: #ffffff;
+    padding: 0.32rem 0.6rem;
     display: flex;
     align-items: center;
-    justify-content: center;
-    color: var(--f-fg);
-    opacity: 0.85;
-    margin-bottom: 0.75rem;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
   }
 
-  .flyer__stamp-svg {
-    width: 100%;
-    height: 100%;
-    animation: stamp-spin 28s linear infinite;
-  }
-
-  .flyer__stamp-text {
-    font-size: 8.6px;
-    font-weight: 600;
-    letter-spacing: 2.3px;
-    fill: currentColor;
-    text-transform: uppercase;
-  }
-
-  .flyer__stamp-center {
-    position: absolute;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--f-accent);
-  }
-
-  @keyframes stamp-spin {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  /* Barra inferior editorial integrada */
-  .hero-dock {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 20;
-    --dock-fg: #133522;
-    --dock-muted: #456752;
-    --dock-line: rgba(19, 53, 34, 0.16);
-    --dock-accent: #1f5c3a;
-    --dock-bg: rgba(246, 250, 247, 0.78);
-    background-color: var(--dock-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid var(--dock-line);
-    padding: 0.9rem clamp(1.25rem, 4.5vw, 4rem);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    transition:
-      color 420ms ease,
-      background-color 420ms ease,
-      border-color 420ms ease;
-  }
-
-  .hero-dock[data-dock-theme='forest'] {
-    --dock-fg: #ffffff;
-    --dock-muted: rgba(235, 244, 238, 0.72);
-    --dock-line: rgba(255, 255, 255, 0.2);
-    --dock-accent: #ffffff;
-    --dock-bg: rgba(16, 52, 31, 0.62);
-  }
-
-  .hero-dock__left {
-    display: flex;
-    align-items: center;
-    gap: clamp(1.25rem, 3vw, 2.75rem);
-    flex: 1;
-    min-width: 0;
-  }
-
-  .hero-dock__counter {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--dock-fg);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .hero-dock__nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(1rem, 2.4vw, 2.25rem);
-    flex: 1;
-    min-width: 0;
-  }
-
-  .dock-item {
+  .promo-float__close {
     background: none;
     border: none;
-    padding: 0.25rem 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    min-width: 0;
-    text-align: left;
-    color: var(--dock-muted);
-    transition: color 240ms ease;
-  }
-
-  .dock-item:hover,
-  .dock-item.is-active {
-    color: var(--dock-fg);
-  }
-
-  .dock-item__label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .dock-item__rail {
-    display: block;
-    width: 100%;
-    min-width: 4.5rem;
-    height: 1.5px;
-    background-color: var(--dock-line);
-    overflow: hidden;
-  }
-
-  .dock-item__bar {
-    display: block;
-    height: 100%;
-    width: 0%;
-    background-color: var(--dock-accent);
-  }
-
-  .dock-item.is-active .dock-item__bar {
-    width: 100%;
-    transition: width var(--autoplay-duration, 6500ms) linear;
-  }
-
-  [data-hero-carousel].is-paused .dock-item.is-active .dock-item__bar {
-    transition: none;
-  }
-
-  .hero-dock__right {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-shrink: 0;
-  }
-
-  .dock-text-btn {
-    background: none;
-    border: none;
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--dock-muted);
-    transition: color 240ms ease;
-  }
-
-  .dock-text-btn:hover {
-    color: var(--dock-fg);
-  }
-
-  .dock-sep {
-    width: 1px;
-    height: 1rem;
-    background-color: var(--dock-line);
-  }
-
-  .dock-arrows {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .dock-arrow {
-    background: none;
-    border: 1px solid var(--dock-line);
-    border-radius: 2px;
-    width: 2.2rem;
-    height: 2.2rem;
+    color: #ffffff;
+    font-size: 1.2rem;
+    line-height: 1;
+    width: 22px;
+    height: 22px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: var(--dock-fg);
-    font-size: 0.95rem;
-    transition:
-      background-color 220ms ease,
-      color 220ms ease,
-      border-color 220ms ease;
+    border-radius: 2px;
+    transition: background-color 180ms ease;
   }
 
-  .dock-arrow:hover {
-    background-color: var(--dock-accent);
-    border-color: var(--dock-accent);
+  .promo-float__close:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .promo-float__body {
+    position: relative;
+    background: linear-gradient(145deg, #0c622b 0%, #08481f 100%);
     color: #ffffff;
+    padding: 0.9rem 0.9rem 0.95rem;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-image: repeating-linear-gradient(
+        90deg,
+        #8cc63f 0px,
+        #8cc63f 14px,
+        #f2f7f1 14px,
+        #f2f7f1 28px,
+        #19873d 28px,
+        #19873d 42px
+      )
+      7;
   }
 
-  .hero-dock[data-dock-theme='forest'] .dock-arrow:hover {
-    color: #133522;
+  .promo-float__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .promo-float__heading {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.05;
+  }
+
+  .promo-float__brand-badge {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .promo-float__copy {
+    margin-top: 0.55rem;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: rgba(240, 249, 243, 0.92);
+  }
+
+  .promo-float__coupon {
+    margin-top: 0.75rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px dashed rgba(255, 255, 255, 0.55);
+    border-radius: 4px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.14);
+  }
+
+  .promo-float__discount {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #c9f282;
+  }
+
+  .promo-float__conditions {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.64rem;
+    line-height: 1.25;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  /* Indicadores inferiores (dots + píldora activa) */
+  .pasarela-dots {
+    margin-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .pasarela-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: #d2dcd5;
+    transition:
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 240ms ease;
+  }
+
+  .pasarela-dot:hover {
+    background-color: #9ab9a5;
+  }
+
+  .pasarela-dot.is-active {
+    width: 28px;
+    background-color: var(--color-green-primary);
   }
 
   /* Responsive */
-  @media (max-width: 960px) {
-    .flyer__margin-code,
-    .flyer__stamp,
-    .flyer__botanical-art {
+  @media (max-width: 1120px) {
+    .promo-float {
       display: none;
     }
 
-    .flyer__grid {
-      padding: 5.5rem 2rem 6.5rem;
-    }
-
-    .dock-item__label {
-      display: none;
-    }
-
-    .dock-item__rail {
-      min-width: 2.25rem;
+    .pasarela-slide__content {
+      grid-template-columns: minmax(195px, 240px) minmax(185px, 230px) 1fr;
     }
   }
 
-  @media (max-width: 640px) {
-    .bespoke-hero {
+  @media (max-width: 820px) {
+    .pasarela-viewport {
       height: auto;
-      min-height: 100svh;
-      max-height: none;
+      min-height: 460px;
     }
 
-    .flyer {
-      align-items: flex-end;
+    .pasarela-slide--artwork {
+      height: 100%;
     }
 
-    .flyer__img {
-      object-position: center 20%;
+    .artwork-slide__cta {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0.85rem;
+      font-size: 0.78rem;
+      padding: 0.55rem 1.05rem;
     }
 
-    .flyer--light .flyer__veil {
+    .artwork-slide__cta:hover {
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    .pasarela-slide__content {
+      grid-template-columns: 1fr;
+      align-content: end;
+      gap: 1.15rem;
+      padding: 1.75rem 2.25rem 1.75rem 2.5rem;
+    }
+
+    .pasarela-offers {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .pasarela-slide__img {
+      object-position: center 22%;
+    }
+
+    .pasarela-slide--light .pasarela-slide__veil {
       background: linear-gradient(
         0deg,
-        rgba(246, 250, 247, 0.98) 0%,
-        rgba(246, 250, 247, 0.92) 55%,
-        rgba(246, 250, 247, 0.2) 100%
+        rgba(249, 251, 249, 0.98) 0%,
+        rgba(249, 251, 249, 0.92) 52%,
+        rgba(249, 251, 249, 0.18) 100%
       );
     }
 
-    .flyer--forest .flyer__veil {
+    .pasarela-slide--forest .pasarela-slide__veil {
       background: linear-gradient(
         0deg,
-        rgba(16, 52, 31, 0.98) 0%,
-        rgba(21, 66, 40, 0.92) 56%,
-        rgba(21, 66, 40, 0.22) 100%
+        rgba(12, 47, 25, 0.98) 0%,
+        rgba(15, 58, 31, 0.92) 54%,
+        rgba(15, 58, 31, 0.2) 100%
       );
     }
 
-    .flyer--sage .flyer__veil {
+    .pasarela-slide--sage .pasarela-slide__veil {
       background: linear-gradient(
         0deg,
         rgba(232, 244, 236, 0.98) 0%,
-        rgba(232, 244, 236, 0.92) 55%,
-        rgba(232, 244, 236, 0.2) 100%
+        rgba(232, 244, 236, 0.92) 52%,
+        rgba(232, 244, 236, 0.18) 100%
       );
     }
 
-    .flyer--pure .flyer__veil {
+    .pasarela-slide--pure .pasarela-slide__veil {
       background: linear-gradient(
         0deg,
         rgba(255, 255, 255, 0.98) 0%,
-        rgba(255, 255, 255, 0.92) 55%,
-        rgba(255, 255, 255, 0.2) 100%
+        rgba(255, 255, 255, 0.92) 52%,
+        rgba(255, 255, 255, 0.18) 100%
       );
     }
+  }
 
-    .flyer__grid {
-      padding: 5.5rem 1.25rem 5.25rem;
+  @media (max-width: 560px) {
+    .pasarela-section {
+      padding: 0.5rem 0.5rem 1.25rem;
     }
 
-    .flyer__specs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .pasarela-ribbon-edge {
+      width: 6px;
     }
 
-    .dock-text-btn,
-    .dock-sep {
+    .pasarela-arrow {
+      width: 28px;
+      height: 48px;
+    }
+
+    .pasarela-slide__content {
+      padding: 1.5rem 1.75rem 1.5rem 2rem;
+    }
+
+    .offer-callout:nth-child(2) {
       display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .flyer,
-    .flyer__img,
-    .flyer__editorial,
-    .dock-item__bar {
+    .pasarela-slide,
+    .pasarela-slide__img,
+    .pasarela-campaign,
+    .pasarela-offers,
+    .pasarela-dot,
+    .promo-float {
       transition: none;
-    }
-
-    .flyer__stamp-svg {
-      animation: none;
     }
   }
 </style>
 
 <script>
-  const initBespokeHero = () => {
+  const initPasarela = () => {
     const roots = document.querySelectorAll<HTMLElement>('[data-hero-carousel]');
-    const navbar = document.querySelector<HTMLElement>('[data-site-navbar]');
 
     roots.forEach((root) => {
       const stage = root.querySelector<HTMLElement>('[data-hero-stage]');
-      const dock = root.querySelector<HTMLElement>('[data-hero-dock]');
-      const counter = root.querySelector<HTMLElement>('[data-hero-counter]');
       const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-flyer-slide]'));
       const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-hero-tab]'));
       const prevBtn = root.querySelector<HTMLButtonElement>('[data-hero-prev]');
       const nextBtn = root.querySelector<HTMLButtonElement>('[data-hero-next]');
-      const pauseBtn = root.querySelector<HTMLButtonElement>('[data-hero-pause]');
+      const promoPopup = root.querySelector<HTMLElement>('[data-promo-popup]');
+      const promoClose = root.querySelector<HTMLButtonElement>('[data-promo-close]');
 
       if (slides.length === 0) return;
 
       const autoplayMs = Number(root.dataset.autoplayMs || 6500);
-      root.style.setProperty('--autoplay-duration', `${autoplayMs}ms`);
-
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let currentIndex = 0;
-      let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let timer: number | null = null;
       let touchStartX = 0;
-
-      const pad = (n: number) => String(n).padStart(2, '0');
 
       const setSlide = (nextIndex: number) => {
         const total = slides.length;
@@ -923,21 +961,12 @@ const { flyers, autoplayMs = 6500 } = Astro.props;
 
         tabs.forEach((tab, i) => {
           const active = i === targetIndex;
-          tab.classList.remove('is-active');
+          tab.classList.toggle('is-active', active);
           tab.setAttribute('aria-selected', String(active));
-          if (active) {
-            void tab.offsetWidth;
-            tab.classList.add('is-active');
-          }
         });
 
-        const activeTheme = slides[targetIndex]?.dataset.theme || 'light';
-        navbar?.setAttribute('data-nav-theme', activeTheme);
-        dock?.setAttribute('data-dock-theme', activeTheme);
-
-        if (counter) {
-          counter.textContent = `${pad(targetIndex + 1)} / ${pad(total)}`;
-        }
+        const isArtworkSlide = slides[targetIndex]?.dataset.artwork === 'true';
+        promoPopup?.classList.toggle('is-artwork-hidden', isArtworkSlide);
       };
 
       const stopTimer = () => {
@@ -945,22 +974,14 @@ const { flyers, autoplayMs = 6500 } = Astro.props;
           window.clearInterval(timer);
           timer = null;
         }
-        root.classList.add('is-paused');
       };
 
       const startTimer = () => {
         stopTimer();
-        if (userPaused) return;
-        root.classList.remove('is-paused');
+        if (reducedMotion) return;
         timer = window.setInterval(() => {
           setSlide(currentIndex + 1);
         }, autoplayMs);
-      };
-
-      const syncPauseButton = () => {
-        if (!pauseBtn) return;
-        pauseBtn.setAttribute('aria-pressed', String(userPaused));
-        pauseBtn.textContent = userPaused ? 'Reanudar' : 'Pausar';
       };
 
       prevBtn?.addEventListener('click', () => {
@@ -980,15 +1001,14 @@ const { flyers, autoplayMs = 6500 } = Astro.props;
         });
       });
 
-      pauseBtn?.addEventListener('click', () => {
-        userPaused = !userPaused;
-        syncPauseButton();
-        if (userPaused) {
-          stopTimer();
-        } else {
-          setSlide(currentIndex);
-          startTimer();
-        }
+      root.querySelectorAll<HTMLElement>('[data-open-product]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const productId = trigger.dataset.openProduct;
+          if (!productId) return;
+          window.dispatchEvent(
+            new CustomEvent('hgw:open-product', { detail: { productId } })
+          );
+        });
       });
 
       stage?.addEventListener('keydown', (e) => {
@@ -1024,30 +1044,17 @@ const { flyers, autoplayMs = 6500 } = Astro.props;
         { passive: true }
       );
 
-      root.addEventListener('mouseenter', stopTimer);
-      root.addEventListener('mouseleave', () => {
-        if (!userPaused) startTimer();
+      stage?.addEventListener('mouseenter', stopTimer);
+      stage?.addEventListener('mouseleave', startTimer);
+
+      promoClose?.addEventListener('click', () => {
+        promoPopup?.classList.add('is-dismissed');
       });
 
-      root.querySelectorAll<HTMLButtonElement>('[data-flyer-cta]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const label = btn.querySelector<HTMLElement>('.flyer__cta-text');
-          if (!label || btn.dataset.busy === 'true') return;
-          const original = label.textContent ?? '';
-          btn.dataset.busy = 'true';
-          label.textContent = 'Seleccionado';
-          window.setTimeout(() => {
-            label.textContent = original;
-            btn.dataset.busy = 'false';
-          }, 1500);
-        });
-      });
-
-      syncPauseButton();
       setSlide(0);
       startTimer();
     });
   };
 
-  initBespokeHero();
+  initPasarela();
 </script>

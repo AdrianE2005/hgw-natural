@@ -2,17 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import HeroFlyerCarousel from '../components/HeroFlyerCarousel.astro';
+import ProductCatalog from '../components/ProductCatalog.astro';
 import { productFlyers } from '../data/flyers';
+import { products } from '../data/products';
 ---
 
 <BaseLayout
-  title="HGW Natural — Productos Naturales"
-  description="Landing page de productos naturales con navbar editorial y carrusel hero de flyers a pantalla completa."
+  title="HGW Natura Store — Productos Naturales y Bienestar"
+  description="Tienda natural HGW Natura Store: Jabón de Turmalina, infusiones orgánicas, aromaterapia, cuidado facial botánico y pedidos directos por WhatsApp."
 >
-  <Navbar brandName="HGW" brandSubtitle="NATURAL" />
+  <Navbar />
 
   <main>
     <HeroFlyerCarousel flyers={productFlyers} />
-    {/* Futuras secciones de la landing page se añadirán debajo del hero */}
+    <ProductCatalog products={products} />
   </main>
 </BaseLayout>
